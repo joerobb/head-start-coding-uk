@@ -41,6 +41,7 @@
 
     <!-- Template Stylesheet -->
     <link href="css/style.min.css" rel="stylesheet">
+    <link href="css/home.css?v=24" rel="stylesheet">
     
     <style>
         @media (max-width: 767.98px) {
@@ -290,6 +291,86 @@
                 font-size: 14px;
             }
         }
+    /* ---- Sticker style (Nov 2026). Calendly widget size rules above are untouched. ---- */
+        .booking-lead { max-width: 36rem; margin: 0 auto; font-size: 1.1rem; }
+        .hero-header .hero-dbs { margin-top: .5rem; }
+        .trust-heading { color: #1f0a4d; font-size: 13px; }
+        .trust-checklist li { font-size: 15px; color: #3a3647; }
+        .trust-checklist li i { color: var(--primary); }
+        .trust-stat {
+            background: #fff;
+            border: 3px solid #1f0a4d;
+            border-radius: 18px;
+            box-shadow: 5px 5px 0 var(--secondary);
+        }
+        .trust-stat + .trust-stat { box-shadow: 5px 5px 0 var(--primary); }
+        .stat-number { color: #1f0a4d; font-size: 24px; }
+        .stat-label { color: #3a3647; font-size: 13px; }
+        .testimonial-card {
+            background: #fff;
+            border: 3px solid #1f0a4d;
+            border-radius: 18px;
+            box-shadow: 5px 5px 0 var(--primary);
+            margin-bottom: 16px;
+        }
+        .testimonial-card + .testimonial-card { box-shadow: 5px 5px 0 var(--secondary); }
+        .testimonial-card p { font-size: 14px; color: #3a3647; font-style: normal; }
+        .testimonial-author { color: #1f0a4d; }
+        .trust-reassurance { color: #3a3647; font-size: 14px; }
+        .trust-reassurance i { color: var(--primary); }
+        /* frame only: border colour + offset shadow, no change to width/height */
+        .booking-calendly { border-color: #1f0a4d; box-shadow: 9px 9px 0 var(--secondary); }
+        @media (max-width: 900px) {
+            .booking-calendly { border-color: #1f0a4d; box-shadow: 6px 6px 0 var(--secondary); }
+        }
+        /* ---- Dec 2026: hero facts, reassurance under the calendar, loading message ---- */
+        .taster-facts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: .5rem;
+            margin: 1.4rem 0 1.25rem;
+            padding: 0;
+            list-style: none;
+        }
+        .taster-facts li {
+            display: inline-flex;
+            align-items: center;
+            gap: .45rem;
+            padding: .35rem .9rem;
+            background: #fff;
+            color: #1f0a4d;
+            font-weight: 700;
+            font-size: .95rem;
+            border: 3px solid #1f0a4d;
+            border-radius: 999px;
+            box-shadow: 3px 3px 0 var(--secondary);
+        }
+        .taster-facts i { color: var(--primary); }
+        .hero-header .hero-trust { justify-content: center; }
+        .booking-main { min-width: 0; }
+        .booking-main .trust-reassurances {
+            margin-top: 1.25rem;
+            padding: .9rem 1.1rem;
+            background: var(--light);
+            border-radius: 14px;
+        }
+        .booking-calendly .calendly-inline-widget { position: relative; }
+        .booking-calendly .calendly-inline-widget::before {
+            content: 'Loading available times\2026';
+            position: absolute;
+            top: 45%;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: #6c6880;
+            font-weight: 600;
+        }
+        .booking-calendly .calendly-inline-widget iframe { position: relative; z-index: 1; background: #fff; }
+        @media (max-width: 900px) {
+            .booking-main { order: 1; }
+            .taster-facts li { font-size: .9rem; padding: .3rem .75rem; }
+        }
     </style>
 
     <!-- Meta Pixel Code -->
@@ -310,14 +391,6 @@
 
 <body>
     <div class="container-xxl bg-white p-0">
-
-        <!-- Spinner Start -->
-        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-            <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
-                <span class="sr-only">Loading...</span>
-            </div>
-        </div>
-        <!-- Spinner End -->
 
         <!-- Navbar Start -->
         <div class="container-xxl position-relative p-0">
@@ -357,10 +430,10 @@
                     <div class="collapse navbar-collapse" id="navbarCollapse">
                         <div class="navbar-nav mx-auto py-0">
                             <a href="index.html" class="nav-item nav-link">Home</a>
-                            <a href="index.html#model" class="nav-item nav-link">About Us</a>
+                            <a href="about.html" class="nav-item nav-link">About Us</a>
                             <a href="courses.html" class="nav-item nav-link">Courses</a>
                             <a href="index.html#pricing" class="nav-item nav-link">Pricing</a>
-                            <a href="index.html#why" class="nav-item nav-link">Why Coding?</a>
+                            <a href="coding-classes-liverpool.html" class="nav-item nav-link">In&#8209;person lessons</a>
                             <a href="index.html#contact-form" class="nav-item nav-link">Contact Us</a>
                         </div>
                         <a href="quiz.html" class="btn rounded-pill py-2 px-4 ms-3 d-none d-lg-block">Take Our Quiz</a>
@@ -376,8 +449,23 @@
                 <div class="container px-lg-5">
                     <div class="row g-5 align-items-center">
                         <div class="col-lg-8 mx-auto text-center">
-                            <h1 class="text-white mb-4 animated slideInDown">Book Your Free Taster Session</h1>
-                            <p class="text-white pb-3 animated slideInDown">Give your child a taste of coding with our fun, interactive 30-minute session.<br>No experience needed - just bring curiosity!</p>
+                            <h1 class="text-white mb-4">Book your free <span class="hl-box">taster</span></h1>
+                            <p class="text-white booking-lead">A relaxed 30-minute online session. Your child tries some coding, and you can ask us anything. No experience needed.</p>
+                            <ul class="taster-facts" aria-label="About the taster">
+                                <li><i class="fa-regular fa-clock" aria-hidden="true"></i> 30 minutes</li>
+                                <li><i class="fa-solid fa-laptop" aria-hidden="true"></i> Online</li>
+                                <li><i class="fa-solid fa-gift" aria-hidden="true"></i> Free</li>
+                                <li><i class="fa-solid fa-child" aria-hidden="true"></i> Ages 8&ndash;16</li>
+                            </ul>
+                            <ul class="hero-trust">
+                                <li>
+                                    <a href="https://www.google.com/maps?cid=1582552708844615012" target="_blank" rel="noopener noreferrer">
+                                        <span class="hero-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                                        <span>5 stars on Google Reviews</span>
+                                    </a>
+                                </li>
+                                <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> All our tutors are DBS-checked</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -402,10 +490,10 @@
                         <div class="trust-block">
                             <h3 class="trust-heading">What happens in the session</h3>
                             <ul class="trust-checklist">
-                                <li><i class="fa fa-circle-check"></i> Your child tries some coding - a game or animation</li>
+                                <li><i class="fa fa-circle-check"></i> Your child tries some coding: a game or an animation</li>
                                 <li><i class="fa fa-circle-check"></i> Our tutor Ryan tailors the content to their age and interests</li>
                                 <li><i class="fa fa-circle-check"></i> No prep needed</li>
-                                <li><i class="fa fa-circle-check"></i> Zero pressure — decide whether to join after the session</li>
+                                <li><i class="fa fa-circle-check"></i> No pressure: decide whether to join after the session</li>
                             </ul>
                         </div>
 
@@ -415,39 +503,30 @@
                                 <span class="stat-label">students enrolled</span>
                             </div>
                             <div class="trust-stat">
-                                <span class="stat-number">3 yrs+</span>
-                                <span class="stat-label">running sessions</span>
+                                <span class="stat-number">2023</span>
+                                <span class="stat-label">teaching since</span>
                             </div>
                         </div>
 
                         <div class="trust-block">
-                            <h3 class="trust-heading">What parents say</h3>
+                            <h3 class="trust-heading">What parents say <a class="trust-heading-link" href="https://www.google.com/maps?cid=1582552708844615012" target="_blank" rel="noopener noreferrer">&#9733;&#9733;&#9733;&#9733;&#9733; on Google</a></h3>
 
                             <div class="testimonial-card">
                                 <div class="testimonial-stars">★★★★★</div>
-                                <p>"Ryan is a fantastic teacher — patient, supportive, and really engaged with each student. Our son genuinely loves the classes and is always excited for the next one."</p>
-                                <span class="testimonial-author">— Beata R., parent of Python student</span>
+                                <p>"My son has really enjoyed his online lessons the teachers are really patient and make the lessons enjoyable."</p>
+                                <span class="testimonial-author">— Leah, Google review</span>
                             </div>
 
                             <div class="testimonial-card">
                                 <div class="testimonial-stars">★★★★★</div>
-                                <p>"He's given my son enough confidence that he can imagine himself working in tech one day. Every time a course ends, he's eager to start the next one."</p>
-                                <span class="testimonial-author">— Jen L., Local Guide · 11 reviews</span>
+                                <p>"They have given him enough confidence in his abilities that he can imagine himself working in this field in the future &hellip; every time a course ends my son is eager to start another one to continue his learning."</p>
+                                <span class="testimonial-author">— Jen, Google review</span>
                             </div>
                         </div>
-
-                        <div class="trust-reassurances">
-                            <div class="trust-reassurance">
-                                <i class="fa fa-lock"></i> Free to cancel or reschedule anytime
-                            </div>
-                            <div class="trust-reassurance">
-                                <i class="fa fa-envelope"></i> You'll get a confirmation email with a Google Meet link straight away
-                            </div>
-                        </div>
-
                     </div>
 
-                    <!-- RIGHT: Calendly widget -->
+                    <!-- RIGHT: Calendly widget, with the reassurances right underneath -->
+                    <div class="booking-main">
                     <div class="booking-calendly">
                         <div class="calendly-inline-widget"
                             data-url="https://calendly.com/headstartcoding/30min?embed_domain=headstartcoding.co.uk&embed_type=Inline&background_color=ffffff&text_color=1a1a1a&primary_color=6222CC&hide_gdpr_banner=1&hide_event_type_details=1"
@@ -455,6 +534,15 @@
                             style="min-width:320px; height:660px;">
                         </div>
                         <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+                    </div>
+                        <div class="trust-reassurances">
+                            <div class="trust-reassurance">
+                                <i class="fa fa-lock" aria-hidden="true"></i> Free to cancel or reschedule anytime
+                            </div>
+                            <div class="trust-reassurance">
+                                <i class="fa fa-envelope" aria-hidden="true"></i> You'll get a confirmation email with a Google Meet link straight away
+                            </div>
+                        </div>
                     </div>
 
                 </div>
@@ -484,6 +572,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="lib/wow/wow.min.js"></script>
     <script src="lib/easing/easing.min.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=3"></script>
 </body>
 </html>

@@ -815,7 +815,7 @@ function submitQuizBooking() {
         marketingConsent: $('#quizMarketingConsent').is(':checked'),
         marketingConsentText: $('#quizMarketingConsent').is(':checked')
             ? 'Yes, please send me occasional coding tips, news and offers by email.' : '',
-        privacyPolicyVersion: '2026-11-19'
+        privacyPolicyVersion: '2026-11-30'
     };
 
     // Open calendar immediately (before async fetch) to avoid popup blocker
