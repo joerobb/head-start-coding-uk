@@ -172,145 +172,8 @@
     <!-- Template Stylesheet -->
     <link href="css/style.min.css" rel="stylesheet">
 
-    <!-- Mobile Hero Spacing Fix -->
-    <style>
-        @media (max-width: 767.98px) {
-            .hero-header .container {
-                padding-left: 20px !important;
-                padding-right: 20px !important;
-            }
-            .hero-header .col-lg-6 {
-                padding-left: 15px;
-                padding-right: 15px;
-            }
-        }
-
-        /* Blog specific styles */
-        .blog-item {
-            padding-bottom: 30px;
-        }
-
-        .blog-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .blog-card .blog-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .blog-card .blog-excerpt {
-            flex: 1;
-        }
-
-        .blog-item:hover .blog-card {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-        }
-
-        .blog-image {
-            position: relative;
-            overflow: hidden;
-            height: 250px;
-        }
-
-        .blog-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s;
-        }
-
-        .blog-card:hover .blog-image img {
-            transform: scale(1.05);
-        }
-
-        .blog-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(98, 34, 204, 0.8) 0%, rgba(139, 92, 246, 0.8) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .blog-card:hover .blog-overlay {
-            opacity: 1;
-        }
-
-        .blog-content {
-            padding: 25px;
-        }
-
-        .blog-category {
-            background: #f8f9fa;
-            color: #6222CC;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            display: inline-block;
-            margin-bottom: 15px;
-        }
-
-        .blog-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 15px;
-            line-height: 1.4;
-        }
-
-        .blog-excerpt {
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .blog-meta {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding-top: 15px;
-            border-top: 1px solid #eee;
-            font-size: 0.9rem;
-            color: #999;
-        }
-
-        .blog-date {
-            display: flex;
-            align-items: center;
-        }
-
-        .blog-read-time {
-            display: flex;
-            align-items: center;
-        }
-
-        .read-more-btn {
-            color: #6222CC;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .read-more-btn:hover {
-            color: #8B5CF6;
-        }
-    </style>
+    <!-- Shared hero and sticker styles. /css/* is cached for a year: bump ?v= after editing -->
+    <link href="css/home.css?v=24" rel="stylesheet">
 
     <!-- Meta Pixel Code -->
     <script>
@@ -329,14 +192,7 @@
 </head>
 
 <body>
-    <div class="container-xxl bg-white p-0">
-        <!-- Spinner Start -->
-        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
-            <div class="spinner-grow text-primary" style="width: 3rem; height: 3rem;" role="status">
-                <span class="sr-only">Loading...</span>
-            </div>
-        </div>
-        <!-- Spinner End -->
+    <div class="container-xxl bg-white p-0 blog-page">
 
         <!-- Navbar Start -->
         <div class="container-xxl position-relative p-0">
@@ -376,14 +232,14 @@
                     <div class="collapse navbar-collapse" id="navbarCollapse">
                         <div class="navbar-nav mx-auto py-0">
                             <a href="index.html" class="nav-item nav-link">Home</a>
-                            <a href="index.html#model" class="nav-item nav-link">About Us</a>
+                            <a href="about.html" class="nav-item nav-link">About Us</a>
                             <a href="courses.html" class="nav-item nav-link">Courses</a>
                             <a href="index.html#pricing" class="nav-item nav-link">Pricing</a>
-                            <a href="index.html#why" class="nav-item nav-link">Why Coding?</a>
+                            <a href="coding-classes-liverpool.html" class="nav-item nav-link">In&#8209;person lessons</a>
                             <a href="blog.html" class="nav-item nav-link active">Blog</a>
                             <a href="index.html#contact-form" class="nav-item nav-link">Contact Us</a>
                         </div>
-                        <a href="quiz.html" class="btn rounded-pill py-2 px-4 ms-3 d-none d-lg-block">Take Our Quiz</a>
+                        <a href="book-taster.html" class="btn rounded-pill py-2 px-4 ms-3 d-none d-lg-block">Book a free taster</a>
                     </div>
                 </nav>
             </div>
@@ -395,9 +251,9 @@
             <div class="container-xxl bg-primary hero-header">
                 <div class="container px-lg-5">
                     <div class="row g-5 align-items-center">
-                        <div class="col-lg-8 mx-auto text-center" style="padding-top: 60px;">
-                            <h1 class="text-white mb-4 animated slideInDown">Coding Education Blog</h1>
-                            <p class="text-white pb-3 animated slideInDown">Stay up-to-date with the latest insights, tips, and trends in coding education for young learners.</p>
+                        <div class="col-lg-8 mx-auto text-center hero-copy blog-hero">
+                            <h1 class="text-white mb-4 letter-spacing">Coding Education <span class="hl-box">Blog</span></h1>
+                            <p class="hero-lead text-white mx-auto">Stay up-to-date with the latest insights, tips, and trends in coding education for young learners.</p>
                         </div>
                     </div>
                 </div>
@@ -406,25 +262,24 @@
         <!-- Hero Section End -->
 
         <!-- Blog Posts Start -->
-        <div class="container-xxl py-5">
-            <div class="container py-5 px-lg-5">
-                <div class="wow fadeInUp" data-wow-delay="0.1s">
+        <section class="blog-list" aria-label="All blog posts">
+            <div class="container px-lg-5">
+                <div>
                     <p class="section-title text-secondary justify-content-center"><span></span>Latest Posts<span></span></p>
-                    <h1 class="text-center mb-5">Coding Education Insights</h1>
+                    <h2 class="text-center mb-4">Coding Education <span class="hl">Insights</span></h2>
                 </div>
-                <div class="row mt-n2 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="row">
                     <div class="col-12 text-center">
-                        <ul class="list-inline mb-5" id="blog-filters">
-                            <!-- <li class="mx-2 active" data-filter="*">All Posts</li> -->
-                            <!-- <li class="mx-2" data-filter=".education">Education</li> -->
-                            <li class="mx-2" data-filter=".industry">AI</li>
-                            <li class="mx-2" data-filter=".tips">Tips & Advice</li>
-                        </ul>
+                        <div class="blog-filters" id="blog-filters" role="group" aria-label="Filter posts">
+                            <button type="button" class="active" data-filter="*" aria-pressed="true">All posts</button>
+                            <button type="button" data-filter=".tips" aria-pressed="false">Tips &amp; Advice</button>
+                            <button type="button" data-filter=".industry" aria-pressed="false">AI</button>
+                        </div>
                     </div>
                 </div>
                 <div class="row g-4 blog-container justify-content-center">
                     <!-- Blog Post 10 - Scratch or Python -->
-                    <div class="col-lg-6 col-md-8 blog-item tips wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="col-lg-4 col-md-6 blog-item tips">
                         <div class="blog-card">
                             <div class="blog-image">
                                 <img src="img/blog-images/scratch-or-python-card.webp" alt="A few lines of Python using a for loop, next to the spiral tunnel the code draws" width="1200" height="675" loading="lazy">
@@ -447,14 +302,14 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <a href="blog/2026/11/scratch-or-python-which-first.html" class="read-more-btn">Read Full Article <i class="fa fa-arrow-right ms-1"></i></a>
+                                    <a href="blog/2026/11/scratch-or-python-which-first.html" class="read-more-btn">Read the article <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Blog Post 9 - Getting Stuck -->
-                    <div class="col-lg-6 col-md-8 blog-item tips wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="col-lg-4 col-md-6 blog-item tips">
                         <div class="blog-card">
                             <div class="blog-image">
                                 <img src="https://images.unsplash.com/photo-1597933471507-1ca5765185d8?auto=format&amp;fit=crop&amp;w=1200&amp;h=675&amp;q=80" alt="A young boy in a grey shirt looking thoughtfully at a laptop screen" width="1200" height="675" loading="lazy">
@@ -477,14 +332,14 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <a href="blog/2026/10/when-your-child-gets-stuck.html" class="read-more-btn">Read Full Article <i class="fa fa-arrow-right ms-1"></i></a>
+                                    <a href="blog/2026/10/when-your-child-gets-stuck.html" class="read-more-btn">Read the article <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Blog Post 8 - Autumn Half Term -->
-                    <div class="col-lg-6 col-md-8 blog-item tips wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="col-lg-4 col-md-6 blog-item tips">
                         <div class="blog-card">
                             <div class="blog-image">
                                 <img src="https://images.unsplash.com/photo-1752652011524-f4450845ebc9?auto=format&amp;fit=crop&amp;w=1200&amp;h=675&amp;q=80" alt="A mother and daughter laughing while playing a video game together" width="1200" height="675" loading="lazy">
@@ -507,14 +362,14 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <a href="blog/2026/10/autumn-half-term-without-the-screen-guilt.html" class="read-more-btn">Read Full Article <i class="fa fa-arrow-right ms-1"></i></a>
+                                    <a href="blog/2026/10/autumn-half-term-without-the-screen-guilt.html" class="read-more-btn">Read the article <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Blog Post 7 - Core Skills -->
-                    <div class="col-lg-6 col-md-8 blog-item tips wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="col-lg-4 col-md-6 blog-item tips">
                         <div class="blog-card">
                             <div class="blog-image">
                                 <img src="https://images.unsplash.com/photo-1759646827278-27c5733e0cee?auto=format&amp;fit=crop&amp;w=1200&amp;h=675&amp;q=80" alt="A child's hands typing on a laptop keyboard" width="1200" height="675" loading="lazy">
@@ -537,14 +392,14 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <a href="blog/2026/10/the-core-skills-hiding-in-a-coding-lesson.html" class="read-more-btn">Read Full Article <i class="fa fa-arrow-right ms-1"></i></a>
+                                    <a href="blog/2026/10/the-core-skills-hiding-in-a-coding-lesson.html" class="read-more-btn">Read the article <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Blog Post 6 - Coding Apps -->
-                    <div class="col-lg-6 col-md-8 blog-item tips wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="col-lg-4 col-md-6 blog-item tips">
                         <div class="blog-card">
                             <div class="blog-image">
                                 <img src="img/blog-images/coding-apps.webp" alt="Best Coding Apps for Children" width="1200" height="675" loading="lazy">
@@ -567,14 +422,14 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <a href="blog/2026/05/best-coding-apps-for-children.html" class="read-more-btn">Read Full Article <i class="fa fa-arrow-right ms-1"></i></a>
+                                    <a href="blog/2026/05/best-coding-apps-for-children.html" class="read-more-btn">Read the article <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Blog Post 5 - Video Games -->
-                    <div class="col-lg-6 col-md-8 blog-item tips wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="col-lg-4 col-md-6 blog-item tips">
                         <div class="blog-card">
                             <div class="blog-image">
                                 <img src="img/blog-images/video-games.webp" alt="The Surprising Skills Your Child Learns by Making Video Games" width="1200" height="800" loading="lazy">
@@ -597,14 +452,14 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <a href="blog/2026/05/the-surprising-skills-your-child-learns-by-making-video-games.html" class="read-more-btn">Read Full Article <i class="fa fa-arrow-right ms-1"></i></a>
+                                    <a href="blog/2026/05/the-surprising-skills-your-child-learns-by-making-video-games.html" class="read-more-btn">Read the article <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Blog Post 4 - Screen Time -->
-                    <div class="col-lg-6 col-md-8 blog-item tips wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="col-lg-4 col-md-6 blog-item tips">
                         <div class="blog-card">
                             <div class="blog-image">
                                 <img src="img/blog-images/blog-screen-time.webp" alt="3 Screen Time Tips That Actually Work" width="1200" height="617" loading="lazy">
@@ -627,14 +482,14 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <a href="blog/2026/03/3-screen-time-tips-that-actually-work.html" class="read-more-btn">Read Full Article <i class="fa fa-arrow-right ms-1"></i></a>
+                                    <a href="blog/2026/03/3-screen-time-tips-that-actually-work.html" class="read-more-btn">Read the article <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Blog Post 3 -->
-                    <div class="col-lg-6 col-md-8 blog-item tips wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="col-lg-4 col-md-6 blog-item tips">
                         <div class="blog-card">
                             <div class="blog-image">
                                 <img src="img/minecraft-blog.webp" alt="3 Reasons Why Gamers Make Great Coders" width="1200" height="960" loading="lazy">
@@ -657,14 +512,14 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <a href="blog/2026/02/3-reasons-why-gamers-make-great-coders.html" class="read-more-btn">Read Full Article <i class="fa fa-arrow-right ms-1"></i></a>
+                                    <a href="blog/2026/02/3-reasons-why-gamers-make-great-coders.html" class="read-more-btn">Read the article <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Blog Post 2 -->
-                    <div class="col-lg-6 col-md-8 blog-item tips wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="col-lg-4 col-md-6 blog-item tips">
                         <div class="blog-card">
                             <div class="blog-image">
                                 <img src="blog/courses.jpg" alt="Which Coding Course is Right for My Child?" width="3687" height="3239" loading="lazy">
@@ -687,14 +542,14 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <a href="blog/2026/02/which-coding-course-is-right-for-my-child.html" class="read-more-btn">Read Full Article <i class="fa fa-arrow-right ms-1"></i></a>
+                                    <a href="blog/2026/02/which-coding-course-is-right-for-my-child.html" class="read-more-btn">Read the article <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Blog Post 1 -->
-                    <div class="col-lg-6 col-md-8 blog-item industry wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="col-lg-4 col-md-6 blog-item industry">
                         <div class="blog-card">
                             <div class="blog-image">
                                 <img src="img/ai-blog.webp" alt="Is Learning to Code Still Worth It in 2026" width="1200" height="800" loading="lazy">
@@ -717,7 +572,7 @@
                                     </div>
                                 </div>
                                 <div class="mt-3">
-                                    <a href="blog/2026/01/is-learning-to-code-still-worth-it-in-2026.html" class="read-more-btn">Read Full Article <i class="fa fa-arrow-right ms-1"></i></a>
+                                    <a href="blog/2026/01/is-learning-to-code-still-worth-it-in-2026.html" class="read-more-btn">Read the article <i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></a>
                                 </div>
                             </div>
                         </div>
@@ -726,8 +581,18 @@
                     <!-- More posts coming soon -->
                 </div>
             </div>
-        </div>
+        </section>
         <!-- Blog Posts End -->
+
+        <!-- Free taster -->
+        <section class="taster-section" aria-labelledby="taster-heading">
+            <div class="container px-lg-5 text-center">
+                <p class="section-title text-secondary-light justify-content-center"><span></span>Free taster<span></span></p>
+                <h2 id="taster-heading" class="text-white mb-3">Try it free for <span class="hl-box">30 minutes</span></h2>
+                <p class="taster-intro">A relaxed online session with one of our tutors. No pressure: you decide whether to join afterwards.</p>
+                <a href="book-taster.html" class="btn btn-secondary btn-lg rounded-pill px-5 py-3 btn-chunky">Book a free taster</a>
+            </div>
+        </section>
 
         <!-- Footer Start -->
         <div class="container-fluid bg-primary text-light footer wow fadeIn" data-wow-delay="0.1s">
@@ -740,7 +605,7 @@
                                 <img src="img/logos/Logo_FullLong_White.png" alt="Head Start Coding" style="height: 45px;">
                             </div>
                             <p class="footer-description mb-4">
-                                Empowering young minds aged 8-16 with essential coding skills. From visual programming with Scratch to advanced web development, we make coding accessible and fun.
+                                Live coding lessons for children aged 8&ndash;16. Online across the UK, and in person in Liverpool.
                             </p>
                             <div class="footer-stats">
                                 <div class="stat-item mb-2">
@@ -753,7 +618,7 @@
                                 </div>
                                 <div class="stat-item">
                                     <i class="fas fa-laptop text-secondary me-2"></i>
-                                    <span>100% online learning</span>
+                                    <span>Online, or in person in Liverpool</span>
                                 </div>
                             </div>
                         </div>
@@ -778,8 +643,9 @@
                         <div class="footer-section">
                             <h5 class="text-white mb-4">Quick Links</h5>
                             <ul class="footer-links">
-                                <li><a href="index.html#model">About Us</a></li>
-                                <li><a href="index.html#why">Why Coding?</a></li>
+                                <li><a href="about.html">About Us</a></li>
+                                <li><a href="coding-classes-liverpool.html">In-person lessons</a></li>
+                                <li><a href="home-education.html">Home education</a></li>
                                 <li><a href="index.html#faq">FAQs</a></li>
                                 <li><a href="blog.html">Blog</a></li>
                                 <li><a href="quiz.html">Get Started</a></li>
@@ -843,23 +709,19 @@
     <script src="lib/wow/wow.min.js"></script>
     <script src="lib/easing/easing.min.js"></script>
     <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/main.js?v=3"></script>
 
-    <!-- Blog Filtering Script -->
+    <!-- Blog filter buttons -->
     <script>
-        $(document).ready(function() {
-            // Blog filter functionality
-            $('#blog-filters li').on('click', function() {
-                $('#blog-filters li').removeClass('active');
-                $(this).addClass('active');
-                
-                const filterValue = $(this).data('filter');
-                
-                if (filterValue === '*') {
-                    $('.blog-item').fadeIn(300);
+        $(function () {
+            $('#blog-filters button').on('click', function () {
+                var filter = $(this).data('filter');
+                $('#blog-filters button').removeClass('active').attr('aria-pressed', 'false');
+                $(this).addClass('active').attr('aria-pressed', 'true');
+                if (filter === '*') {
+                    $('.blog-item').show();
                 } else {
-                    $('.blog-item').fadeOut(300);
-                    $(filterValue).fadeIn(300);
+                    $('.blog-item').hide().filter(filter).show();
                 }
             });
         });

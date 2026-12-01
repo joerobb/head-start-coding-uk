@@ -1,0 +1,8 @@
+[    1643ms] TypeError: $(...).isotope is not a function
+    at http://hsc.test/js/main.js:290:54
+    at http://hsc.test/js/main.js:301:3
+[    6272ms] [LOG] Instagram widget powered by https://snapwidget.com @ https://snapwidget.com/build/js/embed/embed.js?v=7f25e57b166d:1
+[   53826ms] [LOG] Instagram widget powered by https://snapwidget.com @ https://snapwidget.com/build/js/embed/embed.js?v=7f25e57b166d:1
+[   87453ms] [ERROR] Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ http://hsc.test/img/5-signs-cover.png:1
+[   88005ms] [LOG] Instagram widget powered by https://snapwidget.com @ https://snapwidget.com/build/js/embed/embed.js?v=7f25e57b166d:1
+[   91925ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://hsc.test/img/5-signs-cover.png:1

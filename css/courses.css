@@ -1,0 +1,379 @@
+/* Course pages (courses.html + course-*.html). Loaded after style.min.css and home.css.
+   Uses the site's "playful sticker" style: 3px #1f0a4d outlines, hard offset shadows, slight tilts.
+   /css/* is cached for a year (_headers): bump ?v= on the course pages after editing. */
+
+.course-page {
+    --course-accent: var(--primary);
+}
+
+/* ---------- Hero ---------- */
+.course-icon-sticker {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: var(--course-accent);
+    color: #fff;
+    border: 3px solid #1f0a4d;
+    box-shadow: 4px 4px 0 #1f0a4d;
+    font-size: 1.8rem;
+    transform: rotate(-8deg);
+}
+
+.hero-header .hero-copy h1.course-title {
+    font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+}
+
+.course-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.course-facts li {
+    padding: .35rem .9rem;
+    background: #fff;
+    color: #1f0a4d;
+    font-weight: 700;
+    font-size: .95rem;
+    border: 2px solid #1f0a4d;
+    border-radius: 999px;
+}
+
+.course-facts li:first-child {
+    background: var(--secondary);
+}
+
+.hero-secondary-link {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, .5);
+    text-underline-offset: 4px;
+}
+
+.hero-secondary-link:hover,
+.hero-secondary-link:focus-visible {
+    color: #fff;
+    text-decoration-color: var(--secondary);
+}
+
+@media (max-width: 991.98px) {
+    .course-facts {
+        justify-content: center;
+    }
+}
+
+/* ---------- Breadcrumb ---------- */
+.course-breadcrumb {
+    padding: .5rem 0 0;
+}
+
+.course-breadcrumb .breadcrumb {
+    margin: 0;
+    font-size: .95rem;
+}
+
+.course-breadcrumb a {
+    color: #6c757d;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.course-breadcrumb .breadcrumb-item.active {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ---------- Section basics ---------- */
+.course-section {
+    padding: 3.5rem 0;
+}
+
+.course-section--tint {
+    background: var(--light);
+}
+
+.course-section .section-intro {
+    font-size: 1.15rem;
+    max-width: 46rem;
+    margin: 0 auto 2.5rem;
+}
+
+/* ---------- Level cards ---------- */
+.level-sticker {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 1.75rem 1.6rem 1.5rem;
+    background: #fff;
+    border: 3px solid #1f0a4d;
+    border-radius: 22px;
+    box-shadow: 8px 8px 0 var(--course-accent);
+}
+
+.levels-row > div:nth-child(odd) > .level-sticker {
+    transform: rotate(-.7deg);
+}
+
+.levels-row > div:nth-child(even) > .level-sticker {
+    transform: rotate(.7deg);
+}
+
+.level-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: .9rem;
+    border-radius: 50%;
+    background: var(--course-accent);
+    color: #fff;
+    border: 3px solid #1f0a4d;
+    font-weight: 800;
+    font-size: 1.3rem;
+}
+
+.level-award {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.25rem;
+    padding: .3rem .85rem;
+    background: var(--secondary);
+    color: #1f0a4d;
+    font-weight: 700;
+    font-size: .85rem;
+    border: 2px solid #1f0a4d;
+    border-radius: 999px;
+    transform: rotate(3deg);
+}
+
+.level-sticker h3 {
+    font-size: 1.3rem;
+    margin-bottom: .5rem;
+    padding-right: 1rem;
+}
+
+.level-sticker p {
+    margin-bottom: 1rem;
+}
+
+.level-build {
+    margin-top: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    padding: .75rem 1rem;
+    background: var(--light);
+    border-radius: 14px;
+    color: #1f0a4d;
+}
+
+.level-build i {
+    margin-top: .2rem;
+    color: var(--course-accent);
+}
+
+/* ---------- What's included ---------- */
+.included-sticker {
+    height: 100%;
+    padding: 1.5rem 1.4rem;
+    background: #fff;
+    border: 3px solid #1f0a4d;
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 var(--secondary);
+    text-align: center;
+}
+
+.included-sticker:nth-child(even) {
+    box-shadow: 6px 6px 0 var(--primary);
+}
+
+.included-sticker i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    margin-bottom: .9rem;
+    border-radius: 50%;
+    background: var(--light);
+    color: var(--course-accent);
+    font-size: 1.4rem;
+}
+
+.included-sticker h3 {
+    font-size: 1.15rem;
+    margin-bottom: .4rem;
+}
+
+.included-sticker p {
+    margin: 0;
+}
+
+.included-row > div:nth-child(even) > .included-sticker {
+    box-shadow: 6px 6px 0 var(--primary);
+}
+
+/* ---------- Ways to learn (compact) ---------- */
+.ways-mini {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.25rem;
+}
+
+.ways-mini a {
+    flex: 1 1 260px;
+    max-width: 360px;
+    padding: 1.25rem 1.5rem;
+    background: #fff;
+    color: #3a3647;
+    border: 3px solid #1f0a4d;
+    border-radius: 20px;
+    box-shadow: 6px 6px 0 var(--primary);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.ways-mini a:nth-child(2) {
+    box-shadow: 6px 6px 0 var(--secondary);
+}
+
+.ways-mini a:hover,
+.ways-mini a:focus-visible {
+    transform: translateY(-3px);
+}
+
+.ways-mini strong {
+    display: block;
+    font-size: 1.15rem;
+    color: #1f0a4d;
+}
+
+.ways-mini .ways-mini-price {
+    display: block;
+    font-weight: 700;
+    color: var(--primary);
+    margin: .2rem 0;
+}
+
+/* ---------- FAQ ---------- */
+.course-faq h3 {
+    font-size: 1.2rem;
+    color: var(--primary);
+    margin-bottom: .4rem;
+}
+
+.course-faq p {
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ---------- Other courses (compact make-cards) ---------- */
+.other-courses .make-card {
+    padding: 1.4rem 1.3rem 1.2rem;
+}
+
+.other-courses .make-card h3 {
+    font-size: 1.15rem;
+}
+
+.other-courses .make-icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    font-size: 1.2rem;
+}
+
+/* ---------- Which course? guide ---------- */
+.age-guide {
+    max-width: 52rem;
+    margin: 0 auto;
+    display: grid;
+    gap: 1rem;
+}
+
+.age-guide-row {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 3px solid #1f0a4d;
+    border-radius: 18px;
+    box-shadow: 5px 5px 0 var(--secondary);
+}
+
+.age-guide-row:nth-child(even) {
+    box-shadow: 5px 5px 0 var(--primary);
+}
+
+.age-guide-age {
+    justify-self: start;
+    padding: .3rem .85rem;
+    background: var(--secondary);
+    color: #1f0a4d;
+    font-weight: 800;
+    border: 2px solid #1f0a4d;
+    border-radius: 999px;
+}
+
+.age-guide-row p {
+    margin: 0;
+}
+
+.age-guide-row a {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* ---------- How it works facts (courses landing) ---------- */
+.facts-row .included-sticker strong {
+    display: block;
+    font-size: 1.6rem;
+    color: #1f0a4d;
+    line-height: 1.1;
+    margin-bottom: .3rem;
+}
+
+/* ---------- Contact form in a sticker card ---------- */
+.course-page .contact-form-container {
+    background: #fff;
+    border: 3px solid #1f0a4d;
+    border-radius: 24px;
+    box-shadow: 9px 9px 0 var(--secondary);
+    padding: 2.5rem 2rem;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 991.98px) {
+    .course-page .container {
+        padding-left: 20px !important;
+        padding-right: 26px !important;
+    }
+
+    .levels-row > div:nth-child(n) > .level-sticker {
+        transform: none;
+        box-shadow: 6px 6px 0 var(--course-accent);
+    }
+
+    .course-page .contact-form-container {
+        padding: 1.75rem 1.25rem;
+        box-shadow: 6px 6px 0 var(--secondary);
+    }
+}
+
+@media (max-width: 575.98px) {
+    .age-guide-row {
+        grid-template-columns: 1fr;
+        gap: .6rem;
+    }
+}

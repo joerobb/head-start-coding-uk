@@ -9,6 +9,8 @@ https://www.headstartcoding.com/* https://headstartcoding.co.uk/:splat 301!
 /about.html /about 301
 /courses.html /courses 301
 /blog.html /blog 301
+/coding-classes-liverpool.html /coding-classes-liverpool 301
+/home-education.html /home-education 301
 
 # Course pages
 /course-python.html /course-python 301

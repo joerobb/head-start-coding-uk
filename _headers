@@ -21,6 +21,10 @@
 /img/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Showcase videos: cache for a week (replace files with a new name to update instantly)
+/video/*
+  Cache-Control: public, max-age=604800
+
 # Cache fonts for 1 year
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable

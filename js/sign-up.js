@@ -722,7 +722,7 @@ function submitQuizBooking() {
         marketingConsent: $('#quizMarketingConsent').is(':checked'),
         marketingConsentText: $('#quizMarketingConsent').is(':checked')
             ? 'Yes, please send me occasional coding tips, news and offers by email.' : '',
-        privacyPolicyVersion: '2026-11-19'
+        privacyPolicyVersion: '2026-11-30'
     };
 
     fetch('https://hooks.zapier.com/hooks/catch/19633836/4yreqvu/', {

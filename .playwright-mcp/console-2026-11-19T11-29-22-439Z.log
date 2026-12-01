@@ -1,0 +1,27 @@
+[     705ms] TypeError: $(...).isotope is not a function
+    at http://hsc.test/js/main.js:428:54
+    at http://hsc.test/js/main.js:439:3
+[    1109ms] [LOG] Instagram widget powered by https://snapwidget.com @ https://snapwidget.com/build/js/embed/embed.js?v=f46e7fdf55f7:1
+[    4582ms] TypeError: $(...).isotope is not a function
+    at http://hsc.test/js/main.js:428:54
+    at http://hsc.test/js/main.js:439:3
+[    4640ms] [LOG] Instagram widget powered by https://snapwidget.com @ https://snapwidget.com/build/js/embed/embed.js?v=f46e7fdf55f7:1
+[   47408ms] TypeError: $(...).isotope is not a function
+    at http://hsc.test/js/main.js:428:54
+    at http://hsc.test/js/main.js:439:3
+[   47477ms] [LOG] Instagram widget powered by https://snapwidget.com @ https://snapwidget.com/build/js/embed/embed.js?v=f46e7fdf55f7:1
+[   50660ms] TypeError: $(...).isotope is not a function
+    at http://hsc.test/js/main.js:428:54
+    at http://hsc.test/js/main.js:439:3
+[   51012ms] [LOG] Instagram widget powered by https://snapwidget.com @ https://snapwidget.com/build/js/embed/embed.js?v=f46e7fdf55f7:1
+[   53704ms] TypeError: $(...).isotope is not a function
+    at http://hsc.test/js/main.js:428:54
+    at http://hsc.test/js/main.js:439:3
+[   53790ms] [LOG] Instagram widget powered by https://snapwidget.com @ https://snapwidget.com/build/js/embed/embed.js?v=f46e7fdf55f7:1
+[   54758ms] TypeError: $(...).counterUp is not a function
+    at http://hsc.test/js/main.js:365:37
+    at http://hsc.test/js/main.js:439:3
+[ 1387316ms] TypeError: $(...).isotope is not a function
+    at http://hsc.test/js/main.js:428:54
+    at http://hsc.test/js/main.js:439:3
+[ 1387838ms] [LOG] Instagram widget powered by https://snapwidget.com @ https://snapwidget.com/build/js/embed/embed.js?v=f46e7fdf55f7:1
