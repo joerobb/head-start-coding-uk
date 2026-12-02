@@ -2394,3 +2394,39 @@ a.make-card:hover .make-link i {
         padding-right: 1.25rem;
     }
 }
+
+/* Phones: showcase reels and course tiles as wide as possible, with ~36px of
+   the next card showing so it is clear the row scrolls sideways */
+@media (max-width: 575.98px) {
+    .insta-track {
+        grid-auto-columns: calc(100% - 36px);
+        --insta-gap: 14px;
+    }
+
+    .insta-section .swipe-hint {
+        margin-top: -.25rem;
+        margin-bottom: 1.25rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .make-tiles {
+        --bs-gutter-x: 14px;
+    }
+
+    .make-tiles > div {
+        flex: 0 0 calc(100% - 22px);
+        max-width: calc(100% - 22px);
+    }
+}
+
+/* Phones/tablets: centre the heading and fact pills by Ryan's photo; paragraphs stay left-aligned for easy reading */
+@media (max-width: 991.98px) {
+    .about-content .about-heading {
+        text-align: center;
+    }
+
+    .about-facts {
+        justify-content: center;
+    }
+}
