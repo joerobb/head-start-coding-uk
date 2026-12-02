@@ -2321,3 +2321,76 @@ a.make-card:hover .make-link i {
     }
 }
 
+
+/* Phones: course tiles scroll sideways, with the next tile peeking in */
+@media (max-width: 767.98px) {
+    .make-tiles {
+        --bs-gutter-x: 1rem;
+        --bs-gutter-y: 0;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        margin: 0 -28px 0 -20px;
+        padding: 22px 28px 18px 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding-left: 20px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .make-tiles::-webkit-scrollbar {
+        display: none;
+    }
+
+    .make-tiles > div {
+        flex: 0 0 80%;
+        max-width: 80%;
+        scroll-snap-align: start;
+    }
+
+    .make-section .make-cta {
+        margin-top: 1.5rem !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    /* Start the swipe row at the first tile (overrides Bootstrap's centring class) */
+    .make-tiles {
+        justify-content: flex-start !important;
+    }
+
+    /* Show the "Swipe for more" hints on phones */
+    .swipe-hint {
+        display: block;
+    }
+}
+
+/* Newsletter inputs: chunky outline to match the Subscribe button and the rest of the site */
+#newsletter-form .form-control {
+    border: 3px solid #1f0a4d;
+    box-shadow: none;
+    color: #1f0a4d;
+}
+
+#newsletter-form .form-control::placeholder {
+    color: #6c6880;
+}
+
+#newsletter-form .form-control:focus {
+    border-color: #1f0a4d;
+    box-shadow: 3px 3px 0 var(--secondary);
+    outline: none;
+}
+
+/* Phones/tablets: keep the newsletter card inside the page gutter */
+@media (max-width: 991.98px) {
+    #newsletter .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    #newsletter .row > .newsletter-card {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+}
