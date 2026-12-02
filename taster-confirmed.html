@@ -48,6 +48,7 @@
 
     <!-- Template Stylesheet -->
     <link href="css/style.min.css" rel="stylesheet">
+    <link href="css/nav.css?v=1" rel="stylesheet">
 
     <style>
         .confirmation-section {
@@ -307,6 +308,7 @@
 </head>
 
 <body>
+    <div class="overlay" id="overlayCollapse"></div>
     <div class="container-xxl bg-white p-0">
         <!-- Spinner Start -->
         <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
@@ -360,7 +362,7 @@
                             <a href="coding-classes-liverpool.html" class="nav-item nav-link">In&#8209;person lessons</a>
                             <a href="index.html#contact-form" class="nav-item nav-link">Contact Us</a>
                         </div>
-                        <a href="quiz.html" class="btn rounded-pill py-2 px-4 ms-3 d-none d-lg-block">Take Our Quiz</a>
+                        <a href="quiz.html" class="btn rounded-pill py-2 px-4 ms-3 d-none d-lg-block nav-quiz"><i class="fa-solid fa-wand-magic-sparkles me-2" aria-hidden="true"></i>Take our quiz</a>
                     </div>
                 </nav>
             </div>
@@ -476,6 +478,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="lib/wow/wow.min.js"></script>
     <script src="lib/easing/easing.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js"></script>
     <script src="js/main.js?v=3"></script>
 </body>
 </html>

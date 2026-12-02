@@ -1,0 +1,189 @@
+/* Site navigation: quiz sticker button, laptop spacing and the mobile menu
+   (sticker card on the orange circle overlay animated by js/main.js).
+   Loaded on every page with the main nav. /css/* is cached for a year (_headers):
+   bump ?v= on every page after editing. */
+
+/* Nav button: keep it on one line at laptop/tablet widths */
+.navbar-collapse > .btn {
+    white-space: nowrap;
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .navbar-light .navbar-nav .nav-link {
+        margin-right: 16px;
+        font-size: 16px;
+    }
+
+    .navbar-collapse > .btn {
+        padding-left: 1rem !important;
+        padding-right: 1rem !important;
+        margin-left: .5rem !important;
+    }
+}
+
+/* ---------- Nav: quiz button as a sticker ---------- */
+.navbar-light .btn.nav-quiz,
+.navbar-container.sticky .navbar-light .btn.nav-quiz {
+    background: var(--secondary);
+    color: #1f0a4d;
+    font-weight: 700;
+    border: 3px solid #1f0a4d;
+    box-shadow: 3px 3px 0 #1f0a4d;
+    transform: rotate(-2deg);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.navbar-light .btn.nav-quiz:hover,
+.navbar-light .btn.nav-quiz:focus-visible {
+    background: var(--secondary);
+    color: #1f0a4d;
+    transform: rotate(0) translateY(-1px);
+    box-shadow: 4px 4px 0 #1f0a4d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar-light .btn.nav-quiz {
+        transition: none;
+    }
+}
+
+/* Laptop widths: keep every nav link on one line */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .navbar-light .navbar-nav .nav-link {
+        white-space: nowrap;
+        margin-right: 14px;
+    }
+
+    .navbar-light .btn.nav-quiz i {
+        display: none;
+    }
+}
+
+/* =====================================================================
+   Mobile menu (below 992px): sticker card on the orange circle overlay.
+   The open/close circle animation in js/main.js is unchanged.
+   ===================================================================== */
+@media (max-width: 991.98px) {
+    /* Menu and close buttons as round stickers */
+    .navbar-light .navbar-toggler,
+    .navbar-close {
+        width: 52px;
+        height: 52px;
+        padding: 0;
+        line-height: 46px;
+        text-align: center;
+        background: #fff;
+        color: #1f0a4d;
+        border: 3px solid #1f0a4d;
+        border-radius: 50%;
+        box-shadow: 3px 3px 0 #1f0a4d;
+        font-size: 1.35rem;
+    }
+
+    .navbar-light .navbar-toggler:focus {
+        box-shadow: 3px 3px 0 #1f0a4d, 0 0 0 4px rgba(255, 255, 255, .5);
+    }
+
+    .navbar-close {
+        margin-right: 0;
+    }
+
+    .navbar-close span {
+        font-size: 1.45rem;
+        line-height: inherit;
+    }
+
+    .navbar-close span:before {
+        color: #1f0a4d;
+    }
+
+    /* The panel */
+    .navbar-collapse {
+        margin-top: 1.25rem;
+        padding: .5rem 1.25rem 1.4rem;
+        background: #fff;
+        backdrop-filter: none;
+        border: 3px solid #1f0a4d;
+        border-radius: 24px;
+        box-shadow: 8px 8px 0 var(--primary);
+    }
+
+    .navbar-collapse.collapsing {
+        box-shadow: none;
+    }
+
+    /* Links: big, bold, easy to tap */
+    .navbar-light .navbar-nav .nav-link,
+    .navbar-container.sticky .navbar-light .navbar-nav .nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 0;
+        padding: .85rem .25rem !important;
+        font-family: 'Montserrat-bold', sans-serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #1f0a4d !important;
+        border-bottom: 2px solid #ece6f7;
+    }
+
+    .navbar-light .navbar-nav .nav-link:last-child {
+        border-bottom: 0;
+    }
+
+    .navbar-light .navbar-nav .nav-link::after {
+        content: '\f061';
+        font-family: 'Font Awesome 6 Free';
+        font-weight: 900;
+        font-size: .95rem;
+        color: var(--primary);
+        transition: transform .15s ease;
+    }
+
+    .navbar-light .navbar-nav .nav-link:hover::after,
+    .navbar-light .navbar-nav .nav-link:focus-visible::after {
+        transform: translateX(4px);
+    }
+
+    .navbar-light .navbar-nav .nav-link::before {
+        display: none;
+    }
+
+    /* Current page: orange marker */
+    .navbar-light .navbar-nav .nav-link.active {
+        color: var(--primary) !important;
+        padding-left: .9rem !important;
+        box-shadow: inset 5px 0 0 var(--secondary);
+    }
+
+    /* Quiz button shows inside the menu */
+    .navbar-collapse > .btn.nav-quiz {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        margin: 1.1rem 0 0 !important;
+        padding: .8rem 1rem !important;
+        font-size: 1.1rem;
+        transform: none;
+        box-shadow: 0 4px 0 #1f0a4d;
+    }
+
+    .navbar-collapse > .btn.nav-quiz i {
+        display: inline-block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .navbar-light .navbar-nav .nav-link::after {
+        transition: none;
+    }
+}
+
+/* Hide the nav's hairline while the mobile menu is open */
+@media (max-width: 991.98px) {
+    .navbar:has(.navbar-collapse.show),
+    .navbar:has(.navbar-collapse.collapsing) {
+        border-bottom-color: transparent;
+    }
+}

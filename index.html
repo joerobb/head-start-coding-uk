@@ -72,7 +72,8 @@
     <!-- Template Stylesheet -->
     <link href="css/style.min.css" rel="stylesheet">
     <!-- Homepage-only styles (hero). /css/* is cached for a year: bump ?v= after editing -->
-    <link href="css/home.css?v=24" rel="stylesheet">
+    <link href="css/home.css?v=32" rel="stylesheet">
+    <link href="css/nav.css?v=1" rel="stylesheet">
     <link rel="preload" as="image" href="img/hero-sam.webp" type="image/webp" media="(min-width: 576px)">
 
     <!-- Mobile Hero Spacing Fix -->
@@ -126,7 +127,7 @@
             "image": "https://headstartcoding.co.uk/img/sam.JPG",
             "contactPoint": {
                 "@type": "ContactPoint",
-                "telephone": "+44-7572-592-298",
+                "telephone": "+44-7721-340721",
                 "contactType": "customer service",
                 "email": "hello@headstartcoding.co.uk"
             },
@@ -334,14 +335,14 @@
                             <a href="blog.html" class="nav-item nav-link">Blog</a>
                             <a href="#contact-form" class="nav-item nav-link">Contact Us</a>
                         </div>
-                        <a href="book-taster.html" class="btn rounded-pill py-2 px-4 ms-3 d-none d-lg-block">Book a free taster</a>
+                        <a href="quiz.html" class="btn rounded-pill py-2 px-4 ms-3 d-none d-lg-block nav-quiz"><i class="fa-solid fa-wand-magic-sparkles me-2" aria-hidden="true"></i>Take our quiz</a>
                     </div>
                 </nav>
             </div>
 
             <div class="container-xxl bg-primary hero-header">
                 <div class="container px-lg-5">
-                    <div class="row g-5 align-items-center">
+                    <div class="row g-5 align-items-center hero-home">
                         <div class="col-lg-6 text-center text-lg-start hero-copy">
                             <h1 class="text-white mb-4 letter-spacing">Coding for <span class="hl-box">kids</span></h1>
                             <p class="hero-lead text-white">Small, live coding classes for 8&ndash;16 year olds. Online across the UK, and in person in Liverpool.</p>
@@ -396,14 +397,18 @@
                     <!-- About Content -->
                     <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.5s">
                         <div class="about-content">
-                            <h3 class="mb-4 text-primary">Friendly, Professional Tutors Making Coding Accessible for Every Child</h3>
-                            <p class="mb-4">
-                                Our tutors, like Ryan here, are passionate about making technology fun and accessible for children aged 8-16. With years of experience teaching coding to young people in small group settings, they help students develop the digital skills they'll need for their future while providing the individual support and encouragement every child needs to thrive. Whether your child is in school or home educated, our structured courses fit seamlessly into their learning.
-                            </p>
+                            <h3 class="about-heading">Friendly, professional tutors who make coding <span class="hl">fun</span> for every child</h3>
+                            <ul class="about-facts">
+                                <li><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> DBS-checked</li>
+                                <li><i class="fa-solid fa-users" aria-hidden="true"></i> Small groups</li>
+                                <li><i class="fa-solid fa-child" aria-hidden="true"></i> Ages 8&ndash;16</li>
+                            </ul>
+                            <p>Our tutors, like Ryan here, are passionate about making technology fun and accessible for children aged 8&ndash;16. They have years of experience teaching coding to young people in small groups, so every child gets the support and encouragement they need while they build skills for the future.</p>
+                            <p class="mb-4">Whether your child is in school or home educated, our structured courses fit easily around their learning.</p>
                             
                             <div class="about-cta">
-                                <a href="about.html" class="btn btn-primary rounded-pill py-3 px-5 me-2 btn-chunky">Learn More</a>
-                                <a href="book-taster.html" class="btn btn-secondary rounded-pill py-3 px-5 d-none d-md-inline-block btn-chunky">Book a Free Taster</a>
+                                <a href="about.html" class="btn btn-primary rounded-pill py-3 px-5 me-2 btn-chunky">Meet the team</a>
+                                <a href="book-taster.html" class="btn btn-secondary rounded-pill py-3 px-5 d-none d-md-inline-block btn-chunky">Book a free taster</a>
                             </div>
                         </div>
                     </div>
@@ -474,84 +479,101 @@
             </div>
         </section>
 
+        <!-- Student showcase reels (from the Student Showcase folder). js/instagram-feed.js plays each card's data-video inline if the file exists -->
+        <section class="insta-section" id="instagram" aria-labelledby="insta-heading">
+            <div class="container px-lg-5">
+                <p class="section-title text-secondary justify-content-center"><span></span>Student showcase<span></span></p>
+                <h2 id="insta-heading" class="text-center mb-3">See what we&rsquo;re <span class="hl">making</span></h2>
+                <p class="insta-intro text-center">Short videos of real projects our students have built. Tap one to watch.</p>
+                <div class="insta-track" data-feed-url="" data-count="3" aria-label="Student showcase videos">
+                    <a class="insta-card" href="https://www.instagram.com/headstartcoding/" target="_blank" rel="noopener noreferrer" data-video="video/showcase-prize-machine.mp4">
+                        <picture>
+                            <source type="image/webp" srcset="img/showcase-prize-machine.webp">
+                            <img src="img/showcase-prize-machine.jpg" alt="Student showcase: a Python prize machine that adds coins and picks a surprise prize" width="540" height="960" loading="lazy">
+                        </picture>
+                        <span class="insta-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> Student work</span>
+                        <span class="insta-caption">A Python prize machine that pays out coins and a surprise prize</span>
+                    </a>
+                    <a class="insta-card" href="https://www.instagram.com/headstartcoding/" target="_blank" rel="noopener noreferrer" data-video="video/showcase-snowy-winter.mp4">
+                        <picture>
+                            <source type="image/webp" srcset="img/showcase-snowy-winter.webp">
+                            <img src="img/showcase-snowy-winter.jpg" alt="Student showcase: a Python house scene where choosing winter turns the grass white" width="540" height="960" loading="lazy">
+                        </picture>
+                        <span class="insta-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> Student work</span>
+                        <span class="insta-caption">A Python house scene where winter turns the grass white</span>
+                    </a>
+                    <a class="insta-card" href="https://www.instagram.com/headstartcoding/" target="_blank" rel="noopener noreferrer" data-video="video/showcase-beat-maker.mp4">
+                        <picture>
+                            <source type="image/webp" srcset="img/showcase-beat-maker.webp">
+                            <img src="img/showcase-beat-maker.jpg" alt="Student showcase: a Python beat maker where you type your own hi-hat" width="540" height="960" loading="lazy">
+                        </picture>
+                        <span class="insta-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> Student work</span>
+                        <span class="insta-caption">A Python beat maker where you type your own hi-hat</span>
+                    </a>
+                </div>
+                <p class="text-center insta-follow">
+                    <a href="https://www.instagram.com/headstartcoding/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5 py-3 btn-chunky"><i class="fa-brands fa-instagram me-2" aria-hidden="true"></i>Follow @headstartcoding</a>
+                </p>
+            </div>
+        </section>
+
                 <!-- Courses: what your child will create -->
             <section class="make-section" id="courses" aria-labelledby="make-heading">
             <div class="container px-lg-5">
                 <p class="section-title text-secondary justify-content-center"><span></span>Our courses<span></span></p>
                 <h2 id="make-heading" class="text-center mb-3">What will your child <span class="hl">create?</span></h2>
-                <p class="make-intro text-center">Every course is a set of levels. Children build real projects, earn a new title as they level up, and move on when they&rsquo;re ready.</p>
+                <p class="make-intro text-center">Every course is built around real projects. Here&rsquo;s what your child can make.</p>
 
-                <div class="row g-4 g-lg-5">
-                    <div class="col-md-6 col-lg-4">
-                        <a class="make-card" href="course-scratch.html" style="--make-accent: #F7931E;">
-                            <span class="make-icon"><i class="fa-solid fa-puzzle-piece" aria-hidden="true"></i></span>
+                <div class="row g-4 g-lg-5 justify-content-center make-tiles">
+                    <div class="col-md-4">
+                        <article class="make-tile" style="--make-accent: #F7931E;">
                             <span class="make-age">Ages 8&ndash;10</span>
-                            <h3>Games &amp; animations</h3>
-                            <p class="make-lang">Scratch &middot; 2 levels</p>
-                            <p>Their own games and animations, built with colourful drag-and-drop code blocks.</p>
-                            <p class="make-path">Scratch Explorer <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Scratch Creator</p>
-                            <span class="make-link">See the course <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                        </a>
+                            <span class="make-tile-icon"><i class="fa-solid fa-gamepad" aria-hidden="true"></i></span>
+                            <h3><a href="course-scratch.html">Games</a></h3>
+                            <p>Their own games and animations, made with colourful drag-and-drop blocks.</p>
+                            <p class="make-with">Made with <a href="course-scratch.html">Scratch</a></p>
+                        </article>
                     </div>
-                    <div class="col-md-6 col-lg-4">
-                        <a class="make-card" href="course-python.html" style="--make-accent: #306998;">
-                            <span class="make-icon"><i class="fa-brands fa-python" aria-hidden="true"></i></span>
+                    <div class="col-md-4">
+                        <article class="make-tile" style="--make-accent: #306998;">
                             <span class="make-age">Ages 10+</span>
-                            <h3>Real apps &amp; games</h3>
-                            <p class="make-lang">Python &middot; 5 levels</p>
-                            <p>Five real applications, written in the language professional programmers use.</p>
-                            <p class="make-path">Script Starter <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Python Pro</p>
-                            <span class="make-link">See the course <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                        </a>
+                            <span class="make-tile-icon"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i></span>
+                            <h3><a href="course-python.html">Apps</a></h3>
+                            <p>Quizzes, games and apps that use live data, written in real code.</p>
+                            <p class="make-with">Made with <a href="course-python.html">Python</a></p>
+                        </article>
                     </div>
-                    <div class="col-md-6 col-lg-4">
-                        <a class="make-card" href="course-html-css.html" style="--make-accent: #00B4D8;">
-                            <span class="make-icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+                    <div class="col-md-4">
+                        <article class="make-tile" style="--make-accent: #16a2c2;">
                             <span class="make-age">Ages 10+</span>
-                            <h3>Their own website</h3>
-                            <p class="make-lang">HTML &amp; CSS &middot; 5 levels</p>
+                            <span class="make-tile-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></span>
+                            <h3><a href="course-html-css.html">Websites</a></h3>
                             <p>A website designed and built by them, right up to putting it live on the internet.</p>
-                            <span class="make-link">See the course <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                        </a>
+                            <p class="make-with">Made with <a href="course-html-css.html">HTML &amp; CSS</a> and <a href="course-javascript.html">JavaScript</a></p>
+                        </article>
                     </div>
-                    <div class="col-md-6 col-lg-4">
-                        <a class="make-card" href="course-javascript.html" style="--make-accent: #228B22;">
-                            <span class="make-icon"><i class="fa-brands fa-js" aria-hidden="true"></i></span>
-                            <span class="make-age">Ages 11+</span>
-                            <h3>Interactive games &amp; apps</h3>
-                            <p class="make-lang">JavaScript &middot; 5 levels</p>
-                            <p>Games and apps that run in the browser, ready to share with friends and family.</p>
-                            <p class="make-path">JS Starter <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> JS Expert</p>
-                            <span class="make-link">See the course <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                        </a>
-                    </div>
-                    <div class="col-md-6 col-lg-4">
-                        <a class="make-card" href="course-3d-design.html" style="--make-accent: #7B2D8E;">
-                            <span class="make-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+                    <div class="col-md-4">
+                        <article class="make-tile" style="--make-accent: #7B2D8E;">
                             <span class="make-age">Ages 8+</span>
-                            <h3>Something they can hold</h3>
-                            <p class="make-lang">3D Design &middot; Tinkercad</p>
+                            <span class="make-tile-icon"><i class="fa-solid fa-cube" aria-hidden="true"></i></span>
+                            <h3><a href="course-3d-design.html">3D models</a></h3>
                             <p>Their own 3D models, designed on screen and then 3D printed to take home.</p>
-                            <span class="make-link">See the course <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-                        </a>
+                            <p class="make-with">Made with <a href="course-3d-design.html">Tinkercad</a></p>
+                        </article>
                     </div>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="make-card make-card--ai">
-                            <span class="make-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+                    <div class="col-md-4">
+                        <article class="make-tile make-tile--ai" style="--make-accent: var(--secondary);">
                             <span class="make-age">As they progress</span>
+                            <span class="make-tile-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
                             <h3>AI, the safe way</h3>
-                            <p class="make-lang">Built into our lessons</p>
                             <p>As children progress, we introduce AI safely and at the right stage in their learning.</p>
-                        </div>
+                            <p class="make-with">Built into our lessons</p>
+                        </article>
                     </div>
                 </div>
 
-                <p class="swipe-hint" aria-hidden="true">Swipe for more <i class="fa-solid fa-arrow-right"></i></p>
-
                 <div class="make-cta text-center">
-                    <p>Not sure where to start? The free taster helps us find the right course and level.</p>
-                    <a href="book-taster.html" class="btn btn-secondary btn-lg rounded-pill px-5 py-3 btn-chunky">Book a free taster</a>
-                    <a href="courses.html" class="make-all">Explore all courses</a>
+                    <a href="courses.html" class="btn btn-primary btn-lg rounded-pill px-5 py-3 btn-chunky">See all courses</a>
                 </div>
             </div>
             </section>
@@ -593,45 +615,6 @@
                 </div>
             </div>
         </section>
-
-        <!-- Student showcase reels (from the Student Showcase folder). js/instagram-feed.js plays each card's data-video inline if the file exists -->
-        <section class="insta-section" id="instagram" aria-labelledby="insta-heading">
-            <div class="container px-lg-5">
-                <p class="section-title text-secondary justify-content-center"><span></span>Student showcase<span></span></p>
-                <h2 id="insta-heading" class="text-center mb-3">See what we&rsquo;re <span class="hl">making</span></h2>
-                <p class="insta-intro text-center">Short videos of real projects our students have built. Tap one to watch.</p>
-                <div class="insta-track" data-feed-url="" data-count="3" aria-label="Student showcase videos">
-                    <a class="insta-card" href="https://www.instagram.com/headstartcoding/" target="_blank" rel="noopener noreferrer" data-video="video/showcase-snowy-winter.mp4">
-                        <picture>
-                            <source type="image/webp" srcset="img/showcase-snowy-winter.webp">
-                            <img src="img/showcase-snowy-winter.jpg" alt="Student showcase: a Python house scene where choosing winter turns the grass white" width="540" height="960" loading="lazy">
-                        </picture>
-                        <span class="insta-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> Student work</span>
-                        <span class="insta-caption">A Python house scene where winter turns the grass white</span>
-                    </a>
-                    <a class="insta-card" href="https://www.instagram.com/headstartcoding/" target="_blank" rel="noopener noreferrer" data-video="video/showcase-beat-maker.mp4">
-                        <picture>
-                            <source type="image/webp" srcset="img/showcase-beat-maker.webp">
-                            <img src="img/showcase-beat-maker.jpg" alt="Student showcase: a Python beat maker where you type your own hi-hat" width="540" height="960" loading="lazy">
-                        </picture>
-                        <span class="insta-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> Student work</span>
-                        <span class="insta-caption">A Python beat maker where you type your own hi-hat</span>
-                    </a>
-                    <a class="insta-card" href="https://www.instagram.com/headstartcoding/" target="_blank" rel="noopener noreferrer" data-video="video/showcase-prize-machine.mp4">
-                        <picture>
-                            <source type="image/webp" srcset="img/showcase-prize-machine.webp">
-                            <img src="img/showcase-prize-machine.jpg" alt="Student showcase: a Python prize machine that adds coins and picks a surprise prize" width="540" height="960" loading="lazy">
-                        </picture>
-                        <span class="insta-tag"><i class="fa-solid fa-star" aria-hidden="true"></i> Student work</span>
-                        <span class="insta-caption">A Python prize machine that pays out coins and a surprise prize</span>
-                    </a>
-                </div>
-                <p class="text-center insta-follow">
-                    <a href="https://www.instagram.com/headstartcoding/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg rounded-pill px-5 py-3 btn-chunky"><i class="fa-brands fa-instagram me-2" aria-hidden="true"></i>Follow @headstartcoding</a>
-                </p>
-            </div>
-        </section>
-
 
         <!-- Reviews (from Google) -->
         <section class="reviews-section" id="reviews" aria-labelledby="reviews-heading">
@@ -862,30 +845,12 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-12">
                                         <div class="form-group">
                                             <label for="child-name" class="form-label">Child's Name</label>
                                             <input type="text" class="form-control" id="child-name" name="child-name">
                                             <div class="form-icon">
                                                 <i class="fas fa-graduation-cap"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="form-group">
-                                            <label for="child-age" class="form-label">Child's Age</label>
-                                            <input type="text" class="form-control" id="child-age" name="child-age">
-                                            <div class="form-icon">
-                                                <i class="fas fa-calendar-alt"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-12">
-                                        <div class="form-group">
-                                            <label for="course-interest" class="form-label">Course Interest</label>
-                                            <input type="text" class="form-control" id="course-interest" name="course-interest" placeholder="e.g. Python, Web Development, Scratch, or Not sure yet">
-                                            <div class="form-icon">
-                                                <i class="fas fa-code"></i>
                                             </div>
                                         </div>
                                     </div>
@@ -1014,7 +979,7 @@
                                     <i class="fab fa-whatsapp text-secondary me-3"></i>
                                     <div>
                                         <span class="d-block">WhatsApp</span>
-                                        <a href="https://wa.me/+447572592298?text=Hi!%20I'm%20interested%20in%20your%20coding%20courses!" class="contact-link" data-contact-type="whatsapp" target="_blank" rel="noopener noreferrer">Message Us</a>
+                                        <a href="https://wa.me/447721340721?text=Hi!%20I'm%20interested%20in%20your%20coding%20courses!" class="contact-link" data-contact-type="whatsapp" target="_blank" rel="noopener noreferrer">Message Us</a>
                                     </div>
                                 </div>
                                 <div class="contact-item">
@@ -1030,7 +995,7 @@
                                     <i class="fas fa-envelope"></i>
                                     <span>Email Us</span>
                                 </a>
-                                <a class="contact-btn whatsapp-btn mobile-tablet-only" href="https://wa.me/+447572592298?text=Hi!%20I'm%20interested%20in%20your%20coding%20courses!" data-contact-type="whatsapp" target="_blank" rel="noopener noreferrer">
+                                <a class="contact-btn whatsapp-btn mobile-tablet-only" href="https://wa.me/447721340721?text=Hi!%20I'm%20interested%20in%20your%20coding%20courses!" data-contact-type="whatsapp" target="_blank" rel="noopener noreferrer">
                                     <i class="fab fa-whatsapp"></i>
                                     <span>WhatsApp</span>
                                 </a>
@@ -1058,11 +1023,6 @@
 
         <!-- Back to Top -->
         <a href="#" class="btn btn-lg btn-secondary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
-
-        <!-- Mobile: sticky "Book a free taster" bar (shown by js/home.js once the hero button scrolls away) -->
-        <div class="sticky-cta" aria-hidden="true">
-            <a href="book-taster.html" class="btn btn-secondary rounded-pill sticky-cta-btn" tabindex="-1">Book a free taster</a>
-        </div>
     </div>
 
     <!-- JavaScript Libraries -->
@@ -1121,7 +1081,6 @@
 
     <!-- Instagram feed (Behold) -->
     <script src="js/instagram-feed.js?v=4" defer></script>
-    <script src="js/home.js?v=1" defer></script>
 
     <!-- Main Javascript File -->
     <script src="js/main.js?v=3"></script>

@@ -60,6 +60,7 @@
 
     <!-- Template Stylesheet -->
     <link href="css/style.min.css" rel="stylesheet">
+    <link href="css/nav.css?v=1" rel="stylesheet">
 
     <style>
         .policy-wrap { max-width: 860px; margin: 0 auto; }
@@ -123,6 +124,7 @@
 </head>
 
 <body>
+    <div class="overlay" id="overlayCollapse"></div>
     <div class="container-xxl bg-white p-0" id="top">
         <!-- Spinner Start -->
         <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
@@ -175,7 +177,7 @@
                             <a href="coding-classes-liverpool.html" class="nav-item nav-link">In&#8209;person lessons</a>
                             <a href="index.html#contact-form" class="nav-item nav-link">Contact Us</a>
                         </div>
-                        <a href="quiz.html" class="btn rounded-pill py-2 px-4 ms-3 d-none d-lg-block">Get Started</a>
+                        <a href="quiz.html" class="btn rounded-pill py-2 px-4 ms-3 d-none d-lg-block nav-quiz"><i class="fa-solid fa-wand-magic-sparkles me-2" aria-hidden="true"></i>Take our quiz</a>
                     </div>
                 </nav>
             </div>
@@ -237,7 +239,7 @@
                         <div class="contact-card">
                             <p class="mb-1"><strong>Head Start Coding</strong> (Joe Robb, sole trader)</p>
                             <p class="mb-1">Email: <a href="mailto:hello@headstartcoding.co.uk">hello@headstartcoding.co.uk</a></p>
-                            <p class="mb-0">Phone / WhatsApp: <a href="tel:+447572592298">+44 7572 592 298</a></p>
+                            <p class="mb-0">Phone / WhatsApp: <a href="tel:+447721340721">+44 7721 340721</a></p>
                         </div>
                         <p class="mt-3">We are a small organisation and are not required to appoint a Data Protection Officer. Any privacy question can be sent to the email address above and will be handled by one of our founders.</p>
                     </section>
@@ -599,6 +601,7 @@
     <script src="lib/wow/wow.min.js"></script>
     <script src="lib/easing/easing.min.js"></script>
     <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.0/anime.min.js"></script>
     <script src="js/main.js?v=3"></script>
 </body>
 
