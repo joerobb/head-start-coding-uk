@@ -1,2 +1,5 @@
 seo-audit-2026-05.md
 hsc-seo-26-week-plan.md
+node_modules/
+.netlify/
+.env

@@ -1,0 +1,11 @@
+{
+  "name": "head-start-coding-site",
+  "private": true,
+  "description": "Static site. Dependencies here are for the Netlify Function in netlify/functions only; the HTML pages have no build step.",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@netlify/blobs": "~10.7.13"
+  }
+}

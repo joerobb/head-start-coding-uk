@@ -1,6 +1,12 @@
 https://headstartcoding.com/* https://headstartcoding.co.uk/:splat 301!
 https://www.headstartcoding.com/* https://headstartcoding.co.uk/:splat 301!
 
+# Repo files that are not part of the website - never serve them
+/CLAUDE.md /404.html 404!
+/package.json /404.html 404!
+/package-lock.json /404.html 404!
+/netlify/* /404.html 404!
+
 # Blog post template (blog/_template.html) is only for copying - never serve it
 /blog/_template.html /blog 301!
 /blog/_template /blog 301!

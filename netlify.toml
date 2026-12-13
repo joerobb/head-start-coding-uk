@@ -1,0 +1,11 @@
+# Netlify config. The static pages still have no build step: Netlify publishes the
+# repo root as-is. The only thing that gets installed/bundled is the serverless
+# function in netlify/functions (see package.json).
+
+[build.environment]
+  # Node version for the function bundle/runtime. See CLAUDE.md (Forms) before changing.
+  NODE_VERSION = "20"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

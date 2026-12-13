@@ -709,8 +709,6 @@ function submitQuizBooking() {
         parentName: $('#quizParentName').val().trim(),
         parentEmail: $('#quizParentEmail').val().trim(),
         recommendedCourse: course.name,
-        courseBenefit: course.emailBenefit,
-        calendarLink: 'https://calendar.app.google/1u1P4sUKAf2WWSqE9',
         ageRange: userAnswers.ageRange,
         hasCodingExperience: userAnswers.hasCodingExp ? 'Yes' : 'No',
         interest: userAnswers.interest || 'N/A',
@@ -722,25 +720,22 @@ function submitQuizBooking() {
         marketingConsent: $('#quizMarketingConsent').is(':checked'),
         marketingConsentText: $('#quizMarketingConsent').is(':checked')
             ? 'Yes, please send me occasional coding tips, news and offers by email.' : '',
-        privacyPolicyVersion: '2026-11-30'
+        privacyPolicyVersion: '2026-12-13'
     };
 
-    fetch('https://hooks.zapier.com/hooks/catch/19633836/4yreqvu/', {
-        method: 'POST',
-        body: JSON.stringify(formData)
-    }).then(function(response) {
-        if (response.ok) {
-            trackFacebookLead('quiz_booking');
+    // Sent through /.netlify/functions/form-submit, which checks it and forwards to Zapier
+    // server-side. The email copy and calendar link are set by the function, not trusted from here.
+    HSCForm.submit(document.getElementById('quizBookingForm'), 'quiz', formData).then(function() {
+        trackFacebookLead('quiz_booking');
 
-            // Redirect to results page
-            window.location.href = 'quiz-results.html';
-        } else {
-            throw new Error('Submission failed');
-        }
-    }).catch(function() {
+        // Redirect to results page
+        window.location.href = 'quiz-results.html';
+    }).catch(function(err) {
         $btn.prop('disabled', false);
         $('#quizSubmitText').text('Discover My Child\'s Path');
-        $('#quizFormError').text('Something went wrong. Please try again or email hello@headstartcoding.co.uk').show();
+        $('#quizFormError').text(err && err.status === 429
+            ? 'Too many attempts just now. Please try again later or email hello@headstartcoding.co.uk'
+            : 'Something went wrong. Please check your details and try again, or email hello@headstartcoding.co.uk').show();
     });
 }
 
