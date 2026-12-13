@@ -350,12 +350,17 @@ async function checkRateLimits(form, ip, now) {
 async function forward(form, payload) {
     const hook = env(HOOK_ENV[form]);
     if (!hook) throw new Reject('hook_not_configured', 502, 'unavailable');
+    // ZAPIER_GATE_SECRET lets each Zap's Filter step drop anything not sent by this function,
+    // even if someone posts straight to an old, leaked hook URL. Never put it in client code.
+    const gate = { verifiedBySecurityGate: true };
+    const secret = env('ZAPIER_GATE_SECRET');
+    if (secret) gate.gateSecret = secret;
     let res;
     try {
         res = await fetch(hook, {
             method: 'POST',
             headers: { 'content-type': 'application/json' },
-            body: JSON.stringify({ ...payload, verifiedBySecurityGate: true }),
+            body: JSON.stringify({ ...payload, ...gate }),
             signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)
         });
     } catch {

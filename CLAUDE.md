@@ -41,6 +41,7 @@ Online coding lessons for children aged 8-16, so privacy and safeguarding matter
 | --- | --- |
 | `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile secret (the site key is public and lives in the HTML) |
 | `ZAPIER_HOOK_QUIZ`, `ZAPIER_HOOK_QUICK_QUIZ`, `ZAPIER_HOOK_FIVE_SIGNS`, `ZAPIER_HOOK_NEWSLETTER` | Zapier catch-hook URL for each form |
+| `ZAPIER_GATE_SECRET` | Random secret sent to Zapier as `gateSecret`. Each Zap starts with a Filter step that only continues when `gateSecret` exactly matches it, so posts sent straight to a leaked hook URL are dropped |
 | `ALERT_WEBHOOK_URL` | Where circuit-breaker alerts are POSTed (JSON with a `text` field) |
 | `ALLOWED_ORIGINS` | Comma-separated origins; `*` matches within a host label, e.g. `https://headstartcoding.co.uk,https://www.headstartcoding.co.uk,https://deploy-preview-*--SITE.netlify.app,http://localhost:8888` |
 | Optional: `RATE_LIMIT_IP_PER_HOUR` (5), `RATE_LIMIT_IP_PER_DAY` (10), `BREAKER_FORM_PER_HOUR` (20), `BREAKER_FORM_PER_DAY` (60) | Override the limits |
