@@ -803,8 +803,6 @@ function submitQuizBooking() {
         parentName: $('#quizParentName').val().trim(),
         parentEmail: $('#quizParentEmail').val().trim(),
         recommendedCourse: course.name,
-        courseBenefit: course.emailBenefit,
-        calendarLink: 'https://calendar.app.google/1u1P4sUKAf2WWSqE9',
         ageRange: userAnswers.ageRange,
         hasCodingExperience: userAnswers.hasCodingExp ? 'Yes' : 'No',
         interest: userAnswers.interest || 'N/A',
@@ -815,17 +813,15 @@ function submitQuizBooking() {
         marketingConsent: $('#quizMarketingConsent').is(':checked'),
         marketingConsentText: $('#quizMarketingConsent').is(':checked')
             ? 'Yes, please send me occasional coding tips, news and offers by email.' : '',
-        privacyPolicyVersion: '2026-11-30'
+        privacyPolicyVersion: '2026-12-13'
     };
 
     // Open calendar immediately (before async fetch) to avoid popup blocker
     window.open('https://calendar.app.google/1u1P4sUKAf2WWSqE9', '_blank');
 
-    fetch('https://hooks.zapier.com/hooks/catch/19633836/uki351v/', {
-        method: 'POST',
-        body: JSON.stringify(formData)
-    }).then(function(response) {
-        if (response.ok) {
+    // Sent through /.netlify/functions/form-submit, which checks it and forwards to Zapier server-side.
+    // NOTE: quick-quiz.html currently has no #quizBookingForm, so this path does not run (see CLAUDE.md, Forms).
+    HSCForm.submit(document.getElementById('quizBookingForm'), 'quick-quiz', formData).then(function() {
             trackFacebookLead('quiz_booking');
 
             if (typeof fbq !== 'undefined') {
@@ -855,9 +851,6 @@ function submitQuizBooking() {
                     '</a>' +
                 '</div>'
             );
-        } else {
-            throw new Error('Submission failed');
-        }
     }).catch(function() {
         $btn.prop('disabled', false);
         $('#quizSubmitText').html('<i class="fas fa-calendar-check me-2"></i>Book Free Taster Session');

@@ -145,7 +145,8 @@
                                             </div>
 
                                             <!-- Booking Form -->
-                                            <form id="quizBookingForm" class="quiz-booking-form" novalidate>
+                                            <form id="quizBookingForm" class="quiz-booking-form" novalidate data-hsc-form style="position: relative;">
+                                                <div style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label for="quizWebsite">Leave this empty</label><input type="text" id="quizWebsite" name="website" tabindex="-1" autocomplete="off"></div>
                                                 <div class="quiz-form-group">
                                                     <input type="text" class="quiz-form-control" id="quizParentName" name="first_name" placeholder="Your first name" required>
                                                 </div>
@@ -158,6 +159,8 @@
                                                         <span>Yes, please send me occasional coding tips, news and offers by email. (Optional &ndash; unsubscribe any time.)</span>
                                                     </label>
                                                 </div>
+                                                <!-- Cloudflare Turnstile bot check (invisible unless Cloudflare needs a click). Site key is public. -->
+                                                <div class="turnstile-slot" data-sitekey="REPLACE_WITH_TURNSTILE_SITE_KEY" data-action="quiz" style="margin: 0 0 12px;"></div>
                                                 <button type="submit" class="btn btn-cta-primary quiz-submit-btn" id="quizSubmitBtn">
                                                     <span id="quizSubmitText">Discover My Child's Path</span>
                                                 </button>
@@ -218,7 +221,8 @@
 
 
     <!-- Main Javascript File -->
-    <script src="js/sign-up.js?v=2"></script>
+    <script src="js/form-security.js?v=1"></script>
+    <script src="js/sign-up.js?v=3"></script>
 </body>
 
 </html>
