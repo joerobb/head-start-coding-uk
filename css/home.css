@@ -546,6 +546,19 @@
         transform: none;
         box-shadow: 7px 7px 0 var(--primary);
     }
+
+    /* Tighten the space around Ryan's photo once the columns stack.
+       style.min.css redefines .row without Bootstrap's negative top margin,
+       so the g-5 gutter (3rem) is not cancelled on the first column: it lands
+       as dead space above the photo and again below it. An override for this
+       existed but was keyed to #model, which is not this section's id. */
+    #about .row.g-5 {
+        --bs-gutter-y: 1rem;
+    }
+
+    #about .about-content {
+        margin-top: 1rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
